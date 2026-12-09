@@ -19,7 +19,7 @@ const screenshots = ['/psicompass01.jpg','/psicompass02.jpg','/psicompass03.jpg'
       </MotionReveal>
       <MotionReveal client:visible delay={0.1} className="mt-10"><img src="/psicompass01.jpg" alt="PsiCompass main screen" class="w-full rounded-2xl border border-neutral-200 dark:border-neutral-800" loading="lazy" /></MotionReveal>
       <MotionReveal client:visible className="mt-16"><h2 class="text-3xl font-extrabold">Screenshots</h2><div class="mt-8 grid gap-5 md:grid-cols-2">{screenshots.map((image, index) => <img src={image} alt={`PsiCompass screenshot ${index + 1}`} class="w-full rounded-2xl border border-neutral-200 dark:border-neutral-800" loading="lazy" />)}</div></MotionReveal>
-      <MotionReveal client:visible className="mt-12"><a href="https://github.com/NunoWired/PsiCompass" target="_blank" rel="noopener" class="rounded-lg bg-neutral-900 px-6 py-3 font-bold text-white dark:bg-white dark:text-black">View GitHub repository</a></MotionReveal>
+      <MotionReveal client:visible className="mt-12 flex flex-wrap gap-4"><a href="https://psicompass.com.br" target="_blank" rel="noopener" class="rounded-lg bg-neutral-900 px-6 py-3 font-bold text-white dark:bg-white dark:text-black">View system online</a><a href="https://github.com/NunoWired/PsiCompass" target="_blank" rel="noopener" class="rounded-lg bg-neutral-900 px-6 py-3 font-bold text-white dark:bg-white dark:text-black">View GitHub repository</a></MotionReveal>
     </div>
   </main>
   <Footer lang="en-US" />
