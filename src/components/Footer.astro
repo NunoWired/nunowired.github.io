@@ -7,11 +7,11 @@ const { lang } = Astro.props;
 const isPt = lang === 'pt-BR';
 ---
 
-<footer class="border-t border-slate-200 bg-white py-8 dark:border-slate-800 dark:bg-slate-900">
-  <div class="mx-auto flex w-[min(1120px,92%)] flex-wrap items-center justify-between gap-4 text-sm text-slate-600 dark:text-slate-400">
+<footer class="border-t border-neutral-200 bg-white py-8 dark:border-neutral-800 dark:bg-black">
+  <div class="mx-auto flex w-[min(1120px,92%)] flex-wrap items-center justify-between gap-4 text-sm text-neutral-600 dark:text-neutral-400">
     <p>
       {isPt ? 'Antonio Nunes — Código com ' : 'Antonio Nunes — Code with '}
-      <em class="font-bold text-blue-600 dark:text-blue-400">{isPt ? 'Propósito' : 'Purpose'}</em>
+      <strong class="text-neutral-900 dark:text-white">{isPt ? 'Propósito' : 'Purpose'}</strong>
       {isPt ? ' e muito ' : ' and plenty of '}
       <img src="/coffee.png" alt={isPt ? 'café' : 'coffee'} width="32" height="32" class="coffee-cup" loading="lazy" />
     </p>
