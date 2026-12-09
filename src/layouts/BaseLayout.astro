@@ -41,7 +41,12 @@ const imageAlt = lang === 'pt-BR' ? 'Foto de perfil de Antonio Nunes' : 'Profile
     <link rel="icon" href="/n.png" />
     <script is:inline>
       try {
-        const theme = localStorage.getItem('portfolio-theme') || 'light';
+        const params = new URLSearchParams(window.location.search);
+        const urlTheme = params.get('theme');
+        const savedTheme = localStorage.getItem('portfolio-theme');
+        const theme = urlTheme === 'dark' || urlTheme === 'light'
+          ? urlTheme
+          : savedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         document.documentElement.classList.toggle('dark', theme === 'dark');
       } catch (error) {
         document.documentElement.classList.remove('dark');
@@ -54,13 +59,22 @@ const imageAlt = lang === 'pt-BR' ? 'Foto de perfil de Antonio Nunes' : 'Profile
       rel="stylesheet"
     />
   </head>
-  <body class="min-h-screen bg-slate-50 text-slate-900 antialiased transition-colors dark:bg-slate-950 dark:text-slate-100">
+  <body class="min-h-screen bg-white text-neutral-900 antialiased transition-colors dark:bg-black dark:text-neutral-100">
     <slot />
     <script>
       const toggle = document.querySelector('[data-theme-toggle]');
       toggle?.addEventListener('click', () => {
         const isDark = document.documentElement.classList.toggle('dark');
         localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light');
+      });
+
+      // Follow the system theme live while the visitor has not chosen
+      // one manually (a manual choice is saved and wins from then on).
+      const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+      mediaQuery.addEventListener('change', () => {
+        if (!localStorage.getItem('portfolio-theme')) {
+          document.documentElement.classList.toggle('dark', mediaQuery.matches);
+        }
       });
 
       const menuButton = document.querySelector('[data-menu-toggle]');
@@ -70,11 +84,6 @@ const imageAlt = lang === 'pt-BR' ? 'Foto de perfil de Antonio Nunes' : 'Profile
         mobileMenu?.toggleAttribute('hidden', !isOpen);
         menuButton.setAttribute('aria-expanded', String(Boolean(isOpen)));
       });
-
-      const header = document.getElementById('site-header');
-      const onScroll = () => header?.classList.toggle('glass', window.scrollY > 24);
-      onScroll();
-      window.addEventListener('scroll', onScroll, { passive: true });
     </script>
   </body>
 </html>
