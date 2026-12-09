@@ -63,9 +63,49 @@ const imageAlt = lang === 'pt-BR' ? 'Foto de perfil de Antonio Nunes' : 'Profile
     <slot />
     <script>
       const toggle = document.querySelector('[data-theme-toggle]');
-      toggle?.addEventListener('click', () => {
-        const isDark = document.documentElement.classList.toggle('dark');
-        localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light');
+      toggle?.addEventListener('click', (event) => {
+        const updateTheme = () => {
+          const isDark = document.documentElement.classList.toggle('dark');
+          localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light');
+        };
+
+        // Sem View Transitions API ou com movimento reduzido: troca
+        // instantânea, como antes.
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduceMotion || !document.startViewTransition) {
+          updateTheme();
+          return;
+        }
+
+        // Círculo estilo Telegram: surge do botão de tema e expande até
+        // cobrir o site inteiro, revelando o novo tema.
+        const button = event.currentTarget as HTMLElement;
+        const rect = button.getBoundingClientRect();
+        const x = rect.left + rect.width / 2;
+        const y = rect.top + rect.height / 2;
+        const endRadius = Math.hypot(
+          Math.max(x, window.innerWidth - x),
+          Math.max(y, window.innerHeight - y)
+        );
+
+        const transition = document.startViewTransition(updateTheme);
+        transition.ready.then(() => {
+          document.documentElement.animate(
+            {
+              clipPath: [
+                `circle(0px at ${x}px ${y}px)`,
+                `circle(${endRadius}px at ${x}px ${y}px)`,
+              ],
+            },
+            {
+              duration: 600,
+              easing: 'ease-in-out',
+              pseudoElement: '::view-transition-new(root)',
+            }
+          );
+        }).catch(() => {
+          // Transição dispensada (ex.: aba oculta): o tema já foi trocado.
+        });
       });
 
       // Follow the system theme live while the visitor has not chosen
