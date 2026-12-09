@@ -10,6 +10,22 @@
   color-scheme: dark;
 }
 
+/* View Transitions API: a troca de tema revela o novo tema num círculo
+   que cresce a partir do botão (estilo Telegram). O cross-fade padrão
+   da raiz é desativado para que só o círculo apareça; o z-index garante
+   que o novo tema fique por cima do antigo durante a animação. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 2147483646;
+}
+
 html {
   scroll-behavior: smooth;
 }
