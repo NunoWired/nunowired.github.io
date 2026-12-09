@@ -18,44 +18,6 @@ body {
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
 }
 
-.gradient-text {
-  background-image: linear-gradient(90deg, #2563eb, #7c3aed);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.glass {
-  background-color: color-mix(in srgb, white 82%, transparent);
-  backdrop-filter: blur(18px);
-}
-
-.dark .glass {
-  background-color: color-mix(in srgb, #0f172a 82%, transparent);
-}
-
-@media (max-width: 767px) {
-  #inicio .place-items-center:has(img) {
-    padding-block: 56px;
-  }
-
-  #inicio img + div.absolute {
-    top: 56px;
-    bottom: auto;
-    left: 0;
-    right: auto;
-    transform: translateY(calc(-100% + 12px));
-  }
-
-  #inicio img + div.absolute + div.absolute {
-    top: auto;
-    bottom: 56px;
-    left: auto;
-    right: 0;
-    transform: translateY(calc(100% - 12px));
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
