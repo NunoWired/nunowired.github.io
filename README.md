@@ -1,8 +1,8 @@
-# Portfólio 2.1.0 — Antonio Nunes
+# Portfólio 2.2.0 — Antonio Nunes
 
 Portfólio pessoal de Antonio Nunes, com foco atual em **desenvolvimento de software e desenvolvimento web**.
 
-Esta é a versão 2.1.0 do portfólio. Ela foi atualizada a partir de uma estrutura inicial em HTML, CSS e JavaScript e incrementada com tecnologias modernas para criar uma experiência mais rápida, organizada, acessível e visualmente atrativa.
+Esta é a versão 2.2.0 do portfólio. Ela foi atualizada a partir de uma estrutura inicial em HTML, CSS e JavaScript e incrementada com tecnologias modernas para criar uma experiência mais rápida, organizada, acessível e visualmente atrativa.
 
 ## Tecnologias utilizadas
 
