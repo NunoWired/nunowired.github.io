@@ -1,8 +1,8 @@
-# Portfólio 2.2.0 — Antonio Nunes
+# Portfólio 2.3.0 — Antonio Nunes
 
 Portfólio pessoal de Antonio Nunes, com foco atual em **desenvolvimento de software e desenvolvimento web**.
 
-Esta é a versão 2.2.0 do portfólio. Ela foi atualizada a partir de uma estrutura inicial em HTML, CSS e JavaScript e incrementada com tecnologias modernas para criar uma experiência mais rápida, organizada, acessível e visualmente atrativa.
+Esta é a versão 2.3.0 do portfólio. Ela foi atualizada a partir de uma estrutura inicial em HTML, CSS e JavaScript e incrementada com tecnologias modernas para criar uma experiência mais rápida, organizada, acessível e visualmente atrativa.
 
 ## Tecnologias utilizadas
 
@@ -33,7 +33,7 @@ As tecnologias foram escolhidas para permitir:
 ## Projetos destacados
 
 - [PsiCompass](https://github.com/NunoWired/PsiDesk) — sistema web para apoio à gestão de consultórios de psicologia.
-- [Projeto Sah](https://github.com/NunoWired/projetosah) — landing page responsiva para divulgação de evento musical católico.
+- [Atto](https://atto.social.br) — rede social pequena e privada para família e amigos próximos: um registro por dia, para quem importa.
 
 ## Estrutura do projeto
 

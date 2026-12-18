@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import MotionReveal from '../../components/MotionReveal.tsx';
+---
+
+<BaseLayout title="Atto | Antonio Nunes" description="Rede social pequena e privada para família e amigos próximos: um registro por dia, para quem importa. Desenvolvida por Antonio Nunes." lang="pt-BR" canonical="https://nunowired.github.io/projetos/atto" alternate="https://nunowired.github.io/en/projetos/atto">
+  <Header lang="pt-BR" />
+  <main class="px-4 pb-24 pt-36">
+    <div class="mx-auto w-[min(1120px,100%)]">
+      <MotionReveal client:visible>
+        <a href="/#projetos" class="font-semibold underline underline-offset-4">← Voltar aos projetos</a>
+        <p class="mt-6 text-xs font-bold uppercase tracking-widest text-neutral-500">Rede social privada · Em evolução</p>
+        <h1 class="mt-4 text-5xl font-extrabold tracking-tight">Atto</h1>
+        <p class="mt-5 max-w-3xl text-lg text-neutral-600 dark:text-neutral-400">Rede social pequena e privada para família e amigos próximos: um registro por dia, para quem importa. A entrada é só por convite e cada registro é visível apenas para os vínculos aceitos — sem mural infinito e sem busca por fama. Os limites são o recurso, não o defeito.</p>
+      </MotionReveal>
+
+      <MotionReveal client:visible delay={0.1} className="mt-10">
+        <img src="/atto01.jpg" alt="Mural do Atto no desktop, tema escuro" class="w-full rounded-2xl border border-neutral-200 dark:border-neutral-800" loading="lazy" />
+      </MotionReveal>
+
+      <div class="mt-12 grid gap-6 lg:grid-cols-2">
+        <MotionReveal client:visible><div class="rounded-2xl border border-neutral-200 bg-white p-8 dark:border-neutral-800 dark:bg-black"><h2 class="text-2xl font-bold">Como funciona</h2><ul class="mt-5 grid gap-2 text-neutral-600 dark:text-neutral-400"><li>• Um registro por dia: texto de até 250 caracteres, até 10 fotos e 1 vídeo de até 1 minuto</li><li>• Entrada somente por convite</li><li>• Registros visíveis apenas para vínculos aceitos</li><li>• Limite de 50 vínculos por pessoa</li><li>• Vocabulário próprio, em português: “registro” e “mural”</li></ul></div></MotionReveal>
+        <MotionReveal client:visible delay={0.12}><div class="rounded-2xl border border-neutral-200 bg-white p-8 dark:border-neutral-800 dark:bg-black"><h2 class="text-2xl font-bold">Tecnologias</h2><ul class="mt-5 grid gap-2 text-neutral-600 dark:text-neutral-400"><li>• React, TypeScript e Vite</li><li>• App Android com Capacitor</li><li>• API em Python com FastAPI</li><li>• Docker Compose e Nginx</li></ul></div></MotionReveal>
+      </div>
+
+      <MotionReveal client:visible className="mt-16">
+        <h2 class="text-3xl font-extrabold tracking-tight">Telas do Atto</h2>
+        <div class="mt-8 grid gap-5 md:grid-cols-2">
+          <figure><img src="/atto01.jpg" alt="Mural do Atto no desktop, tema escuro" class="w-full rounded-2xl border border-neutral-200 dark:border-neutral-800" loading="lazy" /><figcaption class="mt-2 text-sm text-neutral-500">Mural no desktop — tema escuro</figcaption></figure>
+          <figure><img src="/atto02.jpg" alt="Mural do Atto no desktop, tema claro" class="w-full rounded-2xl border border-neutral-200 dark:border-neutral-800" loading="lazy" /><figcaption class="mt-2 text-sm text-neutral-500">Mural no desktop — tema claro</figcaption></figure>
+          <figure><img src="/atto03.jpg" alt="Perfil do Atto no celular, tema claro" class="w-full rounded-2xl border border-neutral-200 dark:border-neutral-800" loading="lazy" /><figcaption class="mt-2 text-sm text-neutral-500">Perfil no celular — tema claro</figcaption></figure>
+          <figure><img src="/atto04.jpg" alt="Perfil do Atto no celular, tema escuro" class="w-full rounded-2xl border border-neutral-200 dark:border-neutral-800" loading="lazy" /><figcaption class="mt-2 text-sm text-neutral-500">Perfil no celular — tema escuro</figcaption></figure>
+        </div>
+      </MotionReveal>
+
+      <MotionReveal client:visible className="mt-12 flex flex-wrap gap-4">
+        <a href="https://atto.social.br" target="_blank" rel="noopener" class="rounded-lg bg-neutral-900 px-6 py-3 font-bold text-white dark:bg-white dark:text-black">Ver sistema online</a>
+      </MotionReveal>
+    </div>
+  </main>
+  <Footer lang="pt-BR" />
+</BaseLayout>
